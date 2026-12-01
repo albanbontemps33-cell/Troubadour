@@ -423,6 +423,13 @@ mark.todo{background:var(--or2);color:#1a1208;padding:0 .35em;font-style:normal}
 .porte-mute{background:none;border:0;color:rgba(245,234,214,.7);font-family:'Cinzel',serif;font-size:.64rem;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;padding:.7rem 1rem;min-height:44px;text-decoration:underline;text-underline-offset:4px}
 .porte-mute:hover,.porte-mute:focus-visible{color:var(--or2)}
 
+/* ── Carrousel d'affiches : défilement infini, pause au survol, clic = agrandir ── */
+.carousel{scroll-snap-type:none;scrollbar-width:none}
+.carousel::-webkit-scrollbar{display:none}
+.carousel-item{scroll-snap-align:none;cursor:zoom-in}
+.carousel.dragging .carousel-item{cursor:grabbing}
+.carousel-item:focus-visible{outline:2px solid var(--or2);outline-offset:3px}
+
 /* ── Visionneuse de photos ── */
 .galerie figure{cursor:zoom-in}
 .galerie figure:focus-visible{outline:2px solid var(--or2);outline-offset:3px}
@@ -783,7 +790,7 @@ mark.todo{background:var(--or2);color:#1a1208;padding:0 .35em;font-style:normal}
   </div></section>
 
   <section class="sec alt"><div style="padding:3.6rem 0 1.5rem">
-    <div class="head reveal"><span class="label">Nos spectacles</span><h2 class="titre">Les affiches <span>de la troupe</span></h2><p class="note">Faites défiler pour explorer</p></div>
+    <div class="head reveal"><span class="label">Nos spectacles</span><h2 class="titre">Les affiches <span>de la troupe</span></h2><p class="note">Passez la souris pour mettre en pause · cliquez sur une affiche pour l'agrandir</p></div>
     <div class="carousel reveal" tabindex="0" aria-label="Affiches des spectacles de l'Atelier Théâtre"><div class="carousel-item"><img src="theatre.png" alt="Affiche d'un spectacle de l'Atelier Théâtre" loading="lazy" decoding="async" draggable="false"></div><div class="carousel-item"><img src="theatre2.png" alt="Affiche d'un spectacle de l'Atelier Théâtre" loading="lazy" decoding="async" draggable="false"></div><div class="carousel-item"><img src="theatre3.png" alt="Affiche d'un spectacle de l'Atelier Théâtre" loading="lazy" decoding="async" draggable="false"></div><div class="carousel-item"><img src="theatre4.png" alt="Affiche d'un spectacle de l'Atelier Théâtre" loading="lazy" decoding="async" draggable="false"></div><div class="carousel-item"><img src="theatre5.png" alt="Affiche d'un spectacle de l'Atelier Théâtre" loading="lazy" decoding="async" draggable="false"></div><div class="carousel-item"><img src="theatre6.png" alt="Affiche d'un spectacle de l'Atelier Théâtre" loading="lazy" decoding="async" draggable="false"></div><div class="carousel-item"><img src="theatre7.png" alt="Affiche d'un spectacle de l'Atelier Théâtre" loading="lazy" decoding="async" draggable="false"></div><div class="carousel-item"><img src="theatre8.png" alt="Affiche d'un spectacle de l'Atelier Théâtre" loading="lazy" decoding="async" draggable="false"></div><div class="carousel-item"><img src="theatre9.jpg" alt="Affiche d'un spectacle de l'Atelier Théâtre" loading="lazy" decoding="async" draggable="false"></div></div>
   </div></section>
 
@@ -1378,12 +1385,78 @@ const FAQ = {
     }).join('');
   });
 
-  /* ── Carrousel d'affiches : glisser à la souris ── */
+  /* ── Carrousel d'affiches : défilement infini, pause au survol, glisser à la souris ── */
   $$('.carousel').forEach(c => {
-    let down = false, sx = 0, sl = 0;
-    c.addEventListener('mousedown', e => { down = true; sx = e.pageX; sl = c.scrollLeft; c.classList.add('dragging'); });
+    const orig = $$('.carousel-item', c);
+    if (!orig.length) return;
+    orig.forEach((it, i) => {
+      it.dataset.i = i; it.tabIndex = 0; it.setAttribute('role', 'button');
+      it.setAttribute('aria-label', 'Agrandir l\'affiche ' + (i + 1) + ' sur ' + orig.length);
+    });
+    const SPEED = 40;                                   // pixels par seconde
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let period = 0, pos = 0, last = 0, ready = false, inView = true;
+    let hover = false, kb = false, down = false, touching = false, hold = 0;
+
+    // Le carrousel est dupliqué avant et après : dès qu'on dépasse un « tour », on revient en arrière sans que ça se voie
+    const build = () => {
+      $$('[data-clone]', c).forEach(n => n.remove());
+      const gap = parseFloat(getComputedStyle(c).columnGap) || 0;
+      const lastIt = orig[orig.length - 1];
+      period = lastIt.offsetLeft + lastIt.offsetWidth - orig[0].offsetLeft + gap;
+      if (period <= 0) return false;
+      const set = () => orig.map(n => {
+        const k = n.cloneNode(true);
+        k.dataset.clone = '1'; k.setAttribute('aria-hidden', 'true');
+        k.removeAttribute('tabindex'); k.removeAttribute('role'); k.removeAttribute('aria-label');
+        return k;
+      });
+      set().forEach(k => c.insertBefore(k, orig[0]));
+      const after = Math.ceil(c.clientWidth / period) + 1;
+      for (let n = 0; n < after; n++) set().forEach(k => c.appendChild(k));
+      c.scrollLeft = pos = period;
+      return true;
+    };
+
+    const tick = t => {
+      requestAnimationFrame(tick);
+      const dt = Math.min(0.05, (t - last) / 1000); last = t;
+      if (!c.clientWidth) { ready = false; return; }
+      if (!ready) { ready = build(); if (!ready) return; }
+      let sl = c.scrollLeft;
+      if (sl >= 2 * period) { sl -= period; c.scrollLeft = sl; }
+      else if (sl < period) { sl += period; c.scrollLeft = sl; }
+      const paused = reduce || !inView || hover || kb || down || touching || performance.now() < hold ||
+        document.hidden || $('.lb.open');
+      if (paused) { pos = c.scrollLeft; return; }
+      pos += SPEED * dt; c.scrollLeft = pos;
+    };
+    requestAnimationFrame(tick);
+
+    if ('IntersectionObserver' in window) new IntersectionObserver(en => { inView = en[0].isIntersecting; }).observe(c);
+    addEventListener('resize', () => { ready = false; });
+
+    // Pause : souris au-dessus, navigation au clavier, doigt posé, molette
+    c.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') hover = true; });
+    c.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') hover = false; });
+    c.addEventListener('focusin', e => { kb = !!(e.target.matches && e.target.matches(':focus-visible')); });
+    c.addEventListener('focusout', () => { kb = false; });
+    c.addEventListener('touchstart', () => { touching = true; }, { passive: true });
+    const endTouch = () => { touching = false; hold = performance.now() + 2500; };
+    c.addEventListener('touchend', endTouch, { passive: true });
+    c.addEventListener('touchcancel', endTouch, { passive: true });
+    c.addEventListener('wheel', () => { hold = performance.now() + 2500; }, { passive: true });
+
+    // Glisser à la souris (sans ouvrir l'affiche si on a juste glissé)
+    let sx = 0, sl = 0;
+    c.addEventListener('mousedown', e => { down = true; sx = e.pageX; sl = c.scrollLeft; c.dataset.moved = ''; c.classList.add('dragging'); });
     addEventListener('mouseup', () => { down = false; c.classList.remove('dragging'); });
-    c.addEventListener('mousemove', e => { if (!down) return; e.preventDefault(); c.scrollLeft = sl - (e.pageX - sx); });
+    c.addEventListener('mousemove', e => {
+      if (!down) return;
+      e.preventDefault();
+      if (Math.abs(e.pageX - sx) > 5) c.dataset.moved = '1';
+      c.scrollLeft = sl - (e.pageX - sx);
+    });
   });
 
   /* ── Formulaire de contact (Formspree en AJAX) ── */
@@ -1580,15 +1653,22 @@ const FAQ = {
     const go = d => { if (group.length < 2) return; idx = (idx + d + group.length) % group.length; render(); };
 
     document.addEventListener('click', e => {
-      const fig = e.target.closest('.galerie figure');
+      const fig = e.target.closest('.galerie figure, .carousel-item');
       if (!fig) return;
+      if (fig.classList.contains('carousel-item')) {
+        const car = fig.closest('.carousel');
+        if (car.dataset.moved === '1') { car.dataset.moved = ''; return; }   // simple glissement, pas un clic
+        const g = $$('.carousel-item:not([data-clone]) img', car), i = +fig.dataset.i;
+        if (g[i]) open(g, i, $$('.carousel-item:not([data-clone])', car)[i]);
+        return;
+      }
       const gal = fig.closest('.galerie');
       const g = $$('figure img', gal);
       const i = g.indexOf($('img', fig));
       if (i > -1) open(g, i, fig);
     });
     document.addEventListener('keydown', e => {
-      const fig = e.target.closest && e.target.closest('.galerie figure');
+      const fig = e.target.closest && e.target.closest('.galerie figure, .carousel-item');
       if (!lb.classList.contains('open')) {
         if (fig && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); fig.click(); }
         return;
