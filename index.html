@@ -247,6 +247,7 @@ a.badge:hover{background:rgba(201,161,74,.1);border-color:var(--or)}
 .ev-body .ev-when{color:var(--or2);opacity:1}
 .ev-price{font-style:italic}
 .ev-badge{display:inline-block;font-family:'Cinzel',serif;font-size:.52rem;font-style:normal;letter-spacing:.15em;text-transform:uppercase;background:var(--rouge);padding:.2rem .6rem;margin-bottom:.4rem}
+.ev-desc{margin-top:.7rem;font-size:.98rem;line-height:1.6;opacity:.82;max-width:640px}
 .ev-tickets{grid-column:1/-1;display:flex;flex-direction:column;gap:.6rem}
 .ev-tickets .btn{width:100%;text-align:center}
 @media(min-width:760px){.event{grid-template-columns:120px 1fr auto;padding:1.5rem 2rem}.event .btn{grid-column:auto}.ev-tickets{grid-column:auto;min-width:290px}}
@@ -1074,6 +1075,7 @@ const SPEC = {
   chemin:     { title: "Le Chemin des Mémoires", url: "#chemin",     img: "course.jpg",          tag: "Son et Lumière",    desc: "2 500 ans d'histoire en une nuit." },
   patrimoine: { title: "Soirée patrimoine",      url: "#patrimoine", img: "patrimoineimage.png", tag: "Parcours nocturne", desc: "« 1890, Bazas une Belle Époque »" },
   creche:     { title: "La Crèche vivante",      url: "#creche",     img: "crecheimage.png",     tag: "Spectacle de Noël", desc: "Une nativité grandeur nature, avec animaux vivants." },
+  bijoux:     { title: "Les Mémoires du hameau de Bijoux", url: "#agenda", agenda: true },
   theatre:    { title: "Atelier théâtre",        url: "#theatre",    img: "theatre.png",         tag: "Théâtre amateur",   desc: "Créations originales, entrée au chapeau.", atelier: true }
 };
 const EVENTS = [
@@ -1100,6 +1102,13 @@ const EVENTS = [
       { date: "2027-08-07", url: "" },
       { date: "2027-08-08", url: "" }
     ] },
+  { spectacle: "bijoux", start: "2027-06-12", end: "2027-06-12",
+    time: "Horaire à annoncer", place: "Hameau de Bijoux, Birac", map: "https://www.google.com/maps/search/?api=1&query=Hameau+de+Bijoux+Birac",
+    price: "Tarif à annoncer",
+    desc: "Les mémoires fictives d'un enfant du pays et de sa grand-mère retracent l'histoire du hameau et de ses environs entre 1890 et 1944 : traditions locales, chasse à la palombe, fêtes et pèlerinages, mais aussi l'Occupation, le maquis et l'épuration. Un grand feu d'artifice clôturera la représentation." },
+  { spectacle: "creche", start: "2027-12-19", end: "2027-12-19",
+    time: "Horaires à annoncer", place: "Origne", map: "https://www.google.com/maps/search/?api=1&query=Origne+Gironde",
+    price: "Entrée gratuite · sans réservation" },
   { spectacle: "banquet", start: "2027-06-23", end: "2027-06-23",
     time: "21h45 · Ouverture des Fêtes de la Saint-Jean", place: "Place de la Cathédrale, Bazas", map: MAPS.placecathedrale,
     price: "Entrée gratuite · sans réservation" }
@@ -1225,10 +1234,12 @@ const FAQ = {
       ? `<div class="ev-tickets">${ticketBtns(ev)}</div>`
       : ev.cta && !isPast
       ? `<a class="btn" href="${ev.cta.url}" target="_blank" rel="noopener">${ev.cta.label}</a>`
+      : s.agenda && ev.map
+      ? `<a class="btn ghost" href="${ev.map}" target="_blank" rel="noopener">Voir sur la carte</a>`
       : `<a class="btn ghost" href="${s.url}">${isPast ? 'Revoir l\'édition' : 'En savoir plus'}</a>`;
     return `<article class="event${isPast ? ' past' : ''}"><div class="ev-date"><b>${dayLabel(ev)}</b><span>${monthLabel(ev)}</span></div>` +
       `<div class="ev-body">${isPast ? '<em class="ev-badge">Terminé</em>' : ''}<h3>${s.title}</h3>${ev.theme ? `<p><em>« ${ev.theme} »</em></p>` : ''}<p class="ev-when">${when(ev)}</p>` +
-      `<p>${ev.time} · ${ev.place}</p><p class="ev-price">${ev.price}</p></div>${btn}</article>`;
+      `<p>${ev.time} · ${ev.place}</p><p class="ev-price">${ev.price}</p>${ev.desc ? `<p class="ev-desc">${ev.desc}</p>` : ''}</div>${btn}</article>`;
   };
 
   $$('[data-next-badge]').forEach(el => {
@@ -1248,7 +1259,7 @@ const FAQ = {
     el.innerHTML = upcoming.length ? upcoming.map(e => card(e, false, true)).join('') : '<p class="note">Aucune date programmée pour le moment.</p>';
   });
   $$('[data-agenda-tbd]').forEach(el => {
-    const withDate = upcoming.map(e => e.spectacle), keys = Object.keys(SPEC).filter(k => !withDate.includes(k) && !SPEC[k].atelier);
+    const withDate = upcoming.map(e => e.spectacle), keys = Object.keys(SPEC).filter(k => !withDate.includes(k) && !SPEC[k].atelier && !SPEC[k].agenda);
     el.innerHTML = keys.map(k => `<a class="tbd" href="${SPEC[k].url}"><span>${SPEC[k].title}</span><em>Dates à annoncer</em><i>→</i></a>`).join('');
     if (!keys.length) el.closest('.agenda-group').hidden = true;
   });
@@ -1291,13 +1302,13 @@ const FAQ = {
 
   /* ── Cartes photo des spectacles + vignettes « à découvrir aussi » ── */
   $$('[data-cards]').forEach(el => {
-    el.innerHTML = Object.keys(SPEC).filter(k => !SPEC[k].atelier).map(k => {
+    el.innerHTML = Object.keys(SPEC).filter(k => !SPEC[k].atelier && !SPEC[k].agenda).map(k => {
       const s = SPEC[k], pos = k === 'chemin' ? 'style="object-position:70% center"' : k === 'theatre' ? 'style="object-position:center top"' : k === 'banquet' ? 'style="object-position:center 30%"' : '';
       return `<a class="card reveal" href="${s.url}"><img src="${s.img}" alt="" loading="lazy" ${pos}><span class="card-body"><span class="card-tag">${s.tag}</span><h3 class="card-t">${s.title}</h3><p class="card-d">${s.desc}</p><span class="card-go">Découvrir →</span></span></a>`;
     }).join('');
   });
   $$('[data-others]').forEach(el => {
-    el.innerHTML = Object.keys(SPEC).filter(k => k !== el.dataset.others && !SPEC[k].atelier).map(k =>
+    el.innerHTML = Object.keys(SPEC).filter(k => k !== el.dataset.others && !SPEC[k].atelier && !SPEC[k].agenda).map(k =>
       `<a class="mini" href="${SPEC[k].url}"><img src="${SPEC[k].img}" alt="" loading="lazy"><span>${SPEC[k].title}</span></a>`).join('');
   });
 
