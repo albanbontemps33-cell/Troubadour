@@ -829,6 +829,52 @@ mark.todo{background:var(--or2);color:#1a1208;padding:0 .35em;font-style:normal}
 </div>
 
 <!-- ═════════ AGENDA ═════════ -->
+<!-- ═════════ LES MÉMOIRES DU HAMEAU DE BIJOUX ═════════ -->
+<div class="page" id="page-bijoux" data-page="bijoux">
+  <section class="hero show center">
+    <div class="hero-frame"></div>
+    <div class="hero-inner">
+      <span class="hero-sur">Spectacle en plein air · Birac</span>
+      <h1 class="hero-titre">Les Mémoires<em>du hameau de Bijoux</em></h1>
+      <p class="hero-sous">Un enfant du pays et sa grand-mère racontent le hameau, de 1890 à 1944.</p>
+      <a class="badge" href="#" data-scroll="date-bijoux" data-spectacle-badge="bijoux"><small>Prochaine date</small><b>À annoncer</b></a>
+      <div class="actions"><a class="btn" href="#" data-scroll="date-bijoux">Date &amp; lieu</a></div>
+    </div>
+  </section>
+
+  <section class="sec"><div class="wrap">
+    <p class="intro reveal">Les mémoires fictives d'un <em>enfant du pays</em> et de sa grand-mère retracent l'histoire du hameau de Bijoux et de ses environs, entre <em>1890</em> et <em>1944</em>.</p>
+    <p class="txt reveal" style="max-width:760px;margin:1.2rem auto 0;text-align:center">Traditions locales, chasse à la palombe, fêtes et pèlerinages, mais aussi l'Occupation, le maquis et l'épuration : toute la vie d'un hameau girondin prend vie sous vos yeux, jouée par les Troubadours. Un grand <em>feu d'artifice</em> clôturera la soirée.</p>
+    <div class="facts reveal" style="margin-top:2.2rem">
+      <div class="fact" data-ev="bijoux" data-field="date"></div>
+      <div class="fact" data-ev="bijoux" data-field="place"></div>
+      <div class="fact"><div class="fact-l">Durée</div><div class="fact-v"><strong>1 heure</strong>environ</div></div>
+      <div class="fact"><div class="fact-l">Tarif</div><div class="fact-v"><strong>À annoncer</strong>Bientôt sur cette page</div></div>
+    </div>
+  </div></section>
+
+  <section class="sec alt" id="date-bijoux"><div class="wrap">
+    <div class="head reveal"><span class="label">Rendez-vous</span><h2 class="titre">Les Mémoires du <span>hameau de Bijoux</span></h2></div>
+    <div class="reveal" data-spectacle-status="bijoux"></div>
+  </div></section>
+
+  <section class="sec"><div class="wrap">
+    <div class="head reveal"><span class="label">Galerie</span><h2 class="titre">Le hameau <span>en images</span></h2></div>
+    <div class="galerie reveal"><figure class="large"><img src="Image1%20Bijoux.png" alt="Le hameau de Bijoux" loading="lazy" decoding="async"></figure><figure><img src="Image2%20Bijoux.png" alt="Le hameau de Bijoux" loading="lazy" decoding="async"></figure><figure><img src="Image3%20Bijoux.png" alt="Le hameau de Bijoux" loading="lazy" decoding="async"></figure></div>
+  </div></section>
+
+  <section class="sec alt"><div class="wrap">
+    <div class="head reveal"><span class="label">Avant de venir</span><h2 class="titre">Questions <span>clés</span></h2></div>
+    <div class="reveal" data-faq-short="bijoux"></div>
+    <p class="faq-more"><a class="btn ghost" href="#faq?spectacle=bijoux">Toutes les questions</a></p>
+  </div></section>
+
+  <section class="sec"><div class="wrap">
+    <div class="head reveal"><span class="label">À découvrir aussi</span></div>
+    <div class="minis reveal" data-others="bijoux"></div>
+  </div></section>
+</div>
+
 <div class="page" id="page-agenda" data-page="agenda">
   <section class="page-hero"><span class="label">Toutes les dates</span><h1 class="page-titre">Agenda &amp; <span>billetterie</span></h1></section>
 
@@ -1075,7 +1121,7 @@ const SPEC = {
   chemin:     { title: "Le Chemin des Mémoires", url: "#chemin",     img: "course.jpg",          tag: "Son et Lumière",    desc: "2 500 ans d'histoire en une nuit." },
   patrimoine: { title: "Soirée patrimoine",      url: "#patrimoine", img: "patrimoineimage.png", tag: "Parcours nocturne", desc: "« 1890, Bazas une Belle Époque »" },
   creche:     { title: "La Crèche vivante",      url: "#creche",     img: "crecheimage.png",     tag: "Spectacle de Noël", desc: "Une nativité grandeur nature, avec animaux vivants." },
-  bijoux:     { title: "Les Mémoires du hameau de Bijoux", url: "#agenda", agenda: true },
+  bijoux:     { title: "Les Mémoires du hameau de Bijoux", url: "#bijoux", img: "Image1%20Bijoux.png", tag: "Spectacle en plein air", desc: "Un enfant du pays et sa grand-mère racontent le hameau, de 1890 à 1944." },
   theatre:    { title: "Atelier théâtre",        url: "#theatre",    img: "theatre.png",         tag: "Théâtre amateur",   desc: "Créations originales, entrée au chapeau.", atelier: true }
 };
 const EVENTS = [
@@ -1103,9 +1149,9 @@ const EVENTS = [
       { date: "2027-08-08", url: "" }
     ] },
   { spectacle: "bijoux", start: "2027-06-12", end: "2027-06-12",
-    time: "Horaire à annoncer", place: "Hameau de Bijoux, Birac", map: "https://www.google.com/maps/search/?api=1&query=Hameau+de+Bijoux+Birac",
+    time: "Spectacle à 20h30 · en plein air", place: "Église de Bijoux, Birac", map: "https://www.google.com/maps/search/?api=1&query=%C3%89glise+de+Bijoux+Birac",
     price: "Tarif à annoncer",
-    desc: "Les mémoires fictives d'un enfant du pays et de sa grand-mère retracent l'histoire du hameau et de ses environs entre 1890 et 1944 : traditions locales, chasse à la palombe, fêtes et pèlerinages, mais aussi l'Occupation, le maquis et l'épuration. Un grand feu d'artifice clôturera la représentation." },
+    desc: "Les mémoires fictives d'un enfant du pays et de sa grand-mère retracent l'histoire du hameau et de ses environs entre 1890 et 1944 : traditions locales, chasse à la palombe, fêtes et pèlerinages, mais aussi l'Occupation, le maquis et l'épuration. Un grand feu d'artifice clôturera la soirée." },
   { spectacle: "creche", start: "2027-12-19", end: "2027-12-19",
     time: "Horaires à annoncer", place: "Origne", map: "https://www.google.com/maps/search/?api=1&query=Origne+Gironde",
     price: "Entrée gratuite · sans réservation" },
@@ -1121,6 +1167,7 @@ const EVENTS = [
 const FAQ_META = {
   banquet: { t: "Le Banquet du Prince de la Lune", u: "#banquet", tab: "Banquet" },
   chemin: { t: "Le Chemin des Mémoires", u: "#chemin", tab: "Le Chemin" },
+  bijoux: { t: "Les Mémoires du hameau de Bijoux", u: "#bijoux", tab: "Bijoux" },
   patrimoine: { t: "Soirée patrimoine", u: "#patrimoine", tab: "Patrimoine" },
   creche: { t: "La Crèche vivante", u: "#creche", tab: "La Crèche" },
   theatre: { t: "Atelier théâtre", u: "#theatre", tab: "Atelier théâtre" },
@@ -1136,6 +1183,13 @@ const FAQ = {
     ["Quelle tenue prévoir ?", "Le spectacle se déroule en soirée et en extérieur : prévoyez une tenue adaptée à la fraîcheur nocturne, même en plein été."],
     ["Peut-on prendre des photos ou vidéos pendant le spectacle ?", "Non, les photos et vidéos ne sont pas autorisées pendant la représentation, afin de préserver la magie du spectacle et de ne pas gêner les comédiens ni les autres spectateurs."],
     ["Les animaux sont-ils admis ?", "Non, les animaux ne sont pas admis sur le site. Le placement est libre sur le théâtre de verdure : vous pouvez apporter couverture ou chaise pliante."]
+  ],
+  bijoux: [
+    ["Quand et où a lieu le spectacle ?", "Le samedi 12 juin 2027 à 20h30, à l'église de Bijoux, à Birac. Le spectacle se déroule en extérieur et dure environ 1 heure."],
+    ["Que se passe-t-il en cas de pluie ?", "Le spectacle est maintenu même s'il pleut : pensez à prévoir une tenue adaptée."],
+    ["Le spectacle est-il payant ?", "Le tarif n'est pas encore fixé. Il sera annoncé sur cette page et sur nos réseaux sociaux dès que possible."],
+    ["Y aura-t-il un feu d'artifice ?", "Oui, un grand feu d'artifice clôturera la soirée, à la fin du spectacle."],
+    ["Qui joue dans le spectacle ?", "Le spectacle est joué par les Troubadours du Troisième Millénaire, une troupe entièrement composée de bénévoles."]
   ],
   creche: [
     ["Faut-il réserver ses places ?", "Non, il n'y a pas de réservation. Il suffit de se présenter à l'heure de la séance choisie devant les portes de la cathédrale : une fois celles-ci ouvertes, prenez place à l'intérieur pour profiter du spectacle."],
@@ -1560,6 +1614,7 @@ const FAQ = {
     chemin: ["Le Chemin des Mémoires — Spectacle Son et Lumière | Troubadours de Bazas", "Le Chemin des Mémoires : 2 500 ans d'histoire du Bazadais en 1h30 de Son et Lumière, avec 100 bénévoles et plus de 700 personnages, sur le site de la Brèche à Bazas."],
     creche: ["La Crèche Vivante — Spectacle de Noël à Bazas | Troubadours", "La Crèche Vivante : une nativité grandeur nature dans la cathédrale de Bazas, dimanche 13 décembre 2026 à 16h, 17h et 18h. Spectacle féerique et gratuit."],
     patrimoine: ["Soirée Patrimoine — Parcours nocturne dans le Bazadais | Troubadours", "Soirée Patrimoine « 1890, Bazas une Belle Époque » : parcours nocturne et scénettes historiques jouées par les Troubadours, le 18 septembre 2027 à 21h à Bazas. Entrée gratuite."],
+    bijoux: ["Les Mémoires du hameau de Bijoux — Spectacle en plein air à Birac | Troubadours", "Les Mémoires du hameau de Bijoux : spectacle en plein air joué par les Troubadours, samedi 12 juin 2027 à 20h30 à l'église de Bijoux (Birac), suivi d'un grand feu d'artifice."],
     banquet: ["Le Banquet du Prince de la Lune — Fêtes de la Saint-Jean à Bazas | Troubadours", "Le Banquet du Prince de la Lune : mercredi 23 juin 2027 à 21h45, place de la Cathédrale à Bazas, en ouverture des Fêtes de la Saint-Jean. Gratuit, sans réservation."],
     archives: ["Tous nos spectacles depuis 2000 — Troubadours du Troisième Millénaire, Bazas", "Les spectacles des Troubadours du Troisième Millénaire depuis 2000 à Bazas, et leurs prestations extérieures dans le Bazadais et le Sud-Gironde."],
     theatre: ["Atelier Théâtre — Troubadours du Troisième Millénaire, Bazas", "L'Atelier Théâtre des Troubadours du Troisième Millénaire : une vingtaine de comédiens bénévoles, des créations originales et une entrée au chapeau à Bazas."],
